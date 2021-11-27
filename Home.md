@@ -7,1095 +7,419 @@
 
 # 📌 Model
 
-## *USUARIO*: Entidade que receberá os seguintes atributos: 
-- Long usuarioId
-- Long usuarioId
-- Long usuarioId
-- Long usuarioId
+## *USUARIO*: Entidade que receberá os seguintes atributos com seus respectivos Geters e Setters, Construtor e Mapeamento Objeto-Relacional para futura persistência no banco de dados Room:
 
+- Long usuarioId
+- String login
+- String name
+- String followers
+- String following
+
+## Source Code:
+```
+package br.com.ucsal.pinhobrunodev.tarefamobile.model;
+
+
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+import java.io.Serializable;
+
+@Entity
+public class Usuario implements Serializable {
+
+    @PrimaryKey
+    private Long usuarioId;
+    private String login;
+    private String name;
+    private String followers;
+    private String following;
+
+    public Usuario(){
+
+    }
+
+    public Long getUsuarioId() {
+        return usuarioId;
+    }
+
+    public void setUsuarioId(Long usuarioId) {
+        this.usuarioId = usuarioId;
+    }
+
+    public String getLogin() {
+        return login;
+    }
+
+    public void setLogin(String login) {
+        this.login = login;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getFollowers() {
+        return followers;
+    }
+
+    public void setFollowers(String followers) {
+        this.followers = followers;
+    }
+
+    public String getFollowing() {
+        return following;
+    }
+
+    public void setFollowing(String following) {
+        this.following = following;
+    }
+}
+
+```
 
 ### *PATH*:  Projeto-Mario-Mobile/app/src/main/java/br/com/ucsal/pinhobrunodev/tarefamobile/model/Usuario.java
 
-### Salvando um gênero.
-
-- INPUT
-
-json
-{
-    "title":"Teste"
-}
-
-- OUTPUT
-
-json
-{   
-    "id":1,
-    "title":"Teste"
-}
-
-
-<hr></hr>
-
-## *PUT*:  https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/gender/update/1
-
-### Atualizando um gênero.
-
-*OBS*: 
-
-  - Para ocorrer a atualização de um gênero é necessário que informe o id do mesmo. 
-
-- INPUT
-
-json
-{
-    "title":"Teste123"
-}
-
-- OUTPUT
-
-json
-{   
-    "id":1,
-    "title":"Teste123"
-}
-
-<hr></hr>
-
-## *DELETE*:  https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/gender/delete/1
-
-### Deletando um gênero.
-
- *OBS*: 
-
-  - Para ocorrer remoção de um gênero é necessário que informe o id do mesmo. 
-  - Não há retorno.
-
-
-<hr></hr>
-
-## *GET*:  https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/gender/find-all
-
-### Listando todos os gêneros.
-
-- OUTPUT
-
-json
-[
-    {
-        "id": 1,
-        "title": "Teste"
-    },
-    {
-        "id": 2,
-        "title": "Teste123"
-    }
-]
-
-
-<hr></hr>
-
-## *GET*:  https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/gender/paged-search?page=0&size=5&sort=title,ASC
-
-### Busca paginada dos gêneros de forma ascendente ,começando na  página 0 e listando  5 items por paǵina.
-
-*OBS*: 
-
-  - Parâmetros necessários para ocorrer a paginação: *size,page,sort*
-  
-  
-  - OUTPUT
-  
- 
-json
-{
-"content": [
-        {
-            "id": 1,
-            "title": "Teste"
-        },
-        {
-            "id": 2,
-            "title": "Teste123"
-        }
-    ],
-    "pageable": {
-        "sort": {
-            "sorted": true,
-            "unsorted": false,
-            "empty": false
-        },
-        "pageNumber": 0,
-        "pageSize": 5,
-        "offset": 0,
-        "paged": true,
-        "unpaged": false
-    },
-    "last": true,
-    "totalPages": 1,
-    "totalElements": 2,
-    "first": true,
-    "size": 5,
-    "number": 0,
-    "sort": {
-        "sorted": true,
-        "unsorted": false,
-        "empty": false
-    },
-    "numberOfElements": 2,
-    "empty": false
-
-}
-
-<hr></hr>
-
-## *GET*:  https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/gender/find-by-id/1
-
-### Encontrando um gênero através do id.
-
-*OBS*: 
-
-  - Para realizar a busca de um gênero específico é necessário que informe o id do mesmo.
-  
-  - OUTPUT
-  
-  
-json
-{
-    
-        "id": 1,
-        "title": "Teste"
-    
-}
-
-
-<hr></hr>
-
-## *GET*:  https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/gender/find-by-title/teste
-
-### Encontrando um gênero através do seu nome.
-
-*OBS*: 
-
-  - Para realizar a busca de um gênero específico é necessário que informe o nome do mesmo.
-  - Quando realizar a busca, a primeira letra do nome informado já vai está setada como maiúscula.
-  
-   - OUTPUT
-   
-json
-{
-    
-        "id": 1,
-        "title": "Teste"
-    
-}
-
-<hr></hr>
 
 # 📌 BD
 
- 
-## *POST*:  https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/save
+## *Db*: Classe que retorna uma instância do banco de dados Room.
 
-### Salvando uma sexual orientation.
+## Source Code:
+```
+package br.com.ucsal.pinhobrunodev.tarefamobile.bd;
 
-- INPUT
+import android.content.Context;
 
-json
-{
-    "title":"Teste"
-}
+import androidx.room.Database;
+import androidx.room.Room;
+import androidx.room.RoomDatabase;
 
-- OUTPUT
+import br.com.ucsal.pinhobrunodev.tarefamobile.model.Usuario;
+import br.com.ucsal.pinhobrunodev.tarefamobile.repositories.UsuarioRepository;
 
-json
-{   
-    "id":1,
-    "title":"Teste"
-}
+@Database(entities = {Usuario.class}, exportSchema = false, version = 1)
+public abstract class Db extends RoomDatabase {
 
+    private static final String DB_NAME = "GITHUB_REGISTRATION";
+    private static Db instance;
 
-<hr></hr>
-
-## *PUT*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/update/1
-
-### Atualizando uma sexual orientation.
-
-*OBS*: 
-
-  - Para ocorrer a atualização de uma sexual orientation é necessário que informe o id do mesmo. 
-
-- INPUT
-
-json
-{
-    "title":"Teste123"
-}
-
-- OUTPUT
-
-json
-{   
-    "id":1,
-    "title":"Teste123"
-}
-
-<hr></hr>
-
-## *DELETE*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/delete/1
-
-### Deletando uma sexual orientation.
-
- *OBS*: 
-
-  - Para ocorrer remoção de  uma sexual orientation é necessário que informe o id do mesmo. 
-  - Não há retorno.
-
-
-<hr></hr>
-
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/find-all
-
-### Listando todos os orientations.
-
-- OUTPUT
-
-json
-[
-    {
-        "id": 1,
-        "title": "Teste"
-    },
-    {
-        "id": 2,
-        "title": "Teste123"
-    }
-]
-
-
-<hr></hr>
-
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/paged-search?page=0&size=5&sort=title,ASC
-
-### Busca paginada das sexual orientation de forma ascendente ,começando na  página 0 e listando  5 items por paǵina.
-
-*OBS*: 
-
-  - Parâmetros necessários para ocorrer a paginação: *size,page,sort*
-  
-  
-  - OUTPUT
-  
- 
-json
-{
-"content": [
-        {
-            "id": 1,
-            "title": "Teste"
-        },
-        {
-            "id": 2,
-            "title": "Teste123"
+    public static synchronized Db getInstance(Context context) {
+        if (instance == null) {
+            instance = Room
+                    .databaseBuilder(context, Db.class, DB_NAME)
+                    .allowMainThreadQueries()
+                    .build();
         }
-    ],
-    "pageable": {
-        "sort": {
-            "sorted": true,
-            "unsorted": false,
-            "empty": false
-        },
-        "pageNumber": 0,
-        "pageSize": 5,
-        "offset": 0,
-        "paged": true,
-        "unpaged": false
-    },
-    "last": true,
-    "totalPages": 1,
-    "totalElements": 2,
-    "first": true,
-    "size": 5,
-    "number": 0,
-    "sort": {
-        "sorted": true,
-        "unsorted": false,
-        "empty": false
-    },
-    "numberOfElements": 2,
-    "empty": false
+        return instance;
+    }
+
+    public abstract UsuarioRepository usuarioRepository();
 
 }
 
-<hr></hr>
+```
 
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/find-by-id/1
-
-### Encontrando uma sexual orientation através do id.
-
-*OBS*: 
-
-  - Para realizar a busca de uma sexual orientation específica é necessário que informe o id do mesmo.
-  
-  - OUTPUT
-  
-  
-json
-{
-    
-        "id": 1,
-        "title": "Teste"
-    
-}
+### *PATH*:  Projeto-Mario-Mobile/app/src/main/java/br/com/ucsal/pinhobrunodev/tarefamobile/bd/Db.java
 
 
-<hr></hr>
-
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/find-by-title/teste
-
-### Encontrando um sexual orientation através do seu nome.
-
-*OBS*: 
-
-  - Para realizar a busca de um sexual orientation específico é necessário que informe o nome do mesmo.
-  - Quando realizar a busca, a primeira letra do nome informado já vai está setada como maiúscula.
-  
-   - OUTPUT
-   
-json
-{
-    
-        "id": 1,
-        "title": "Teste"
-    
-}
-
-<hr></hr>
   
 # 📌 Repositories
 
-## *POST*:  https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/user/save
+## *UsuarioRepository*: Data Access Object que realizará o acesso ao banco de dados para realizar as Transações. Nele estão contidos dois Métodos:
+- Uma Query findAll que retorna uma Lista com todos as entidades Usuário contidas na Tabela "usuario" do Room.
+- Um Insert que insere uma Entidade Usuario na tabela "usuario" do Room.
 
-### Registrando um usuario.
+## Source Code:
+```
+package br.com.ucsal.pinhobrunodev.tarefamobile.repositories;
 
-- INPUT
+import androidx.room.Dao;
+import androidx.room.Insert;
+import androidx.room.Query;
 
-json
-{
-    "photoUrl":"https://profilepicture7.com/img/img_dongman/3/1435393346.jpg",
-    "name":"Bruno Pinho",
-    "birthDate":"21/11/1999",
-    "username":"pinhobruno",
-    "email":"bruno@email.com",
-    "password":"12345",
-    "pronoun":"Ele/Dele",
-    "gender_id":1,
-    "orientation_id":2
+import java.util.List;
+
+import br.com.ucsal.pinhobrunodev.tarefamobile.model.Usuario;
+
+@Dao
+public interface UsuarioRepository {
+
+
+    @Query("SELECT * FROM usuario")
+    List<Usuario> findAll();
+
+
+    @Insert
+    void insert(Usuario usuario);
 }
 
-- OUTPUT (Sem retorno)
+```
 
+### *PATH*:  Projeto-Mario-Mobile/app/src/main/java/br/com/ucsal/pinhobrunodev/tarefamobile/repositories/UsuarioRepository.java
 
-<hr></hr>
-
-
-## *GET*:  https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/user/find-all
-
-### Listando todos os  usuarios.
-
-- OUTPUT
-
-json
-[
-    {
-    "id": 1,
-    "photoUrl": "https://profilepicture7.com/img/img_dongman/3/1435393346.jpg",
-    "name": "Bruno Pinho",
-    "username": "pinhobruno",
-    "email": "bruno@email.com",
-    "birthDate": "21/11/1999",
-    "pronoun": "Ele/Dele",
-    "gender": "Masculino",
-    "orientation": "Heterossexual"
-}
-]
-
-
-<hr></hr>
-
-
-
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/user/find-by-id/1
-
-### Encontrando um usuario  através do id.
-
-*OBS*: 
-
-  - Para realizar a busca de um usuario específico é necessário que informe o id do mesmo.
-  
-  - OUTPUT
-  
-  
-json
-{
-    "id": 1,
-    "photoUrl": "https://profilepicture7.com/img/img_dongman/3/1435393346.jpg",
-    "name": "Bruno Pinho",
-    "username": "pinhobruno",
-    "email": "bruno@email.com",
-    "birthDate": "21/11/1999",
-    "pronoun": "Ele/Dele",
-    "gender": "Masculino",
-    "orientation": "Heterossexual"
-}
-
-
-<hr></hr>
-
-
-
-## *PUT*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/user/update/1
-
-### Atualizando um usuario
-
-*OBS*: 
-
-  - Para ocorrer a atualização de um Usuario é necessário que informe o id do mesmo. 
-
-- INPUT
-
-json
-{
-
-    "name":"Bruna Oliveira",
-    "username":"brunaoliveira",
-    "pronoun":"Ela/Dela",
-    "gender_id":2,
-    "orientation_id":3
-}
-
-- OUTPUT
-
-json
-{   
-    "name":"Bruna Oliveira",
-    "username":"brunaoliveira",
-    "pronoun":"Ela/Dela",
-    "gender_id":2,
-    "orientation_id":3
-}
-
-
-<hr></hr>
-
-## *DELETE*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/user/delete/1
-
-### Deletando um usuario
-
- *OBS*: 
-
-  - Para ocorrer remoção de  um usuario é necessário que informe o id do mesmo. 
-  - Não há retorno.
-
-
-<hr></hr>
-
-## *GET*:  https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/user/paged-search?page=0&size=30&sort=id,ASC
-
-### Busca paginada dos usuario de forma ascendente pelo id ,começando na  página 0 e listando  30 items por paǵina.
-
-*OBS*: 
-
-  - Parâmetros necessários para ocorrer a paginação: *size,page,sort*
-  
-  
-  - OUTPUT
-  
- 
-json
-{
-    "content": [
-        {
-            "id": 1,
-            "name": "Bruno Pinho",
-            "username": "pinhobruno",
-            "email": "bruno@email.com",
-            "createdAt": "2021-07-30T18:43:54.551098Z"
-        }
-    ],
-    "pageable": {
-        "sort": {
-            "sorted": true,
-            "unsorted": false,
-            "empty": false
-        },
-        "pageNumber": 0,
-        "pageSize": 30,
-        "offset": 0,
-        "paged": true,
-        "unpaged": false
-    },
-    "last": true,
-    "totalPages": 1,
-    "totalElements": 1,
-    "sort": {
-        "sorted": true,
-        "unsorted": false,
-        "empty": false
-    },
-    "first": true,
-    "size": 30,
-    "number": 0,
-    "numberOfElements": 1,
-    "empty": false
-}
-
-
-<hr></hr>
-
-## *GET*:  https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/user/show-user-qnt
-
-*OBS*:  Retorna um Long com a quantidade de usuarios existentes
-
- - OUTPUT
-
-   1
 
 # 📌 Service
 
- 
-## *POST*:  https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/save
+## *GitHubWebService*: Classe que Extende uma AsynkTask e realiza uma HttpUrlConnection com a Api Externa do Github, setando os seguintes Parâmetros de Requisição:
 
-### Salvando uma sexual orientation.
+- Método HTTP GET
+- Content-Type JSON
+- Accept JSON
+- DoOutput TRUE
+- ConnectionTimeout 4000 Milisegundos
 
-- INPUT
+## Caso haja uma IOException, ele retorna a StackTrace estourada da Excessão
 
-json
-{
-    "title":"Teste"
-}
+### A classe então retorna como resposta o Usuário retornado pela API do github, após passar o nome recebido (String username) em seu Construtor como Parâmetro de Requisição na URL ("https://api.github.com/users/username") Montada no corpo do Método Sobrescrito
 
-- OUTPUT
+## Source Code:
+```
+package br.com.ucsal.pinhobrunodev.tarefamobile.service;
 
-json
-{   
-    "id":1,
-    "title":"Teste"
-}
+import android.os.AsyncTask;
+import android.widget.Toast;
 
+import com.google.gson.Gson;
 
-<hr></hr>
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.Scanner;
 
-## *PUT*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/update/1
+import br.com.ucsal.pinhobrunodev.tarefamobile.model.Usuario;
 
-### Atualizando uma sexual orientation.
+public class GitHubWebService extends AsyncTask<Void, Void, Usuario> {
 
-*OBS*: 
+    private String username;
 
-  - Para ocorrer a atualização de uma sexual orientation é necessário que informe o id do mesmo. 
-
-- INPUT
-
-json
-{
-    "title":"Teste123"
-}
-
-- OUTPUT
-
-json
-{   
-    "id":1,
-    "title":"Teste123"
-}
-
-<hr></hr>
-
-## *DELETE*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/delete/1
-
-### Deletando uma sexual orientation.
-
- *OBS*: 
-
-  - Para ocorrer remoção de  uma sexual orientation é necessário que informe o id do mesmo. 
-  - Não há retorno.
-
-
-<hr></hr>
-
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/find-all
-
-### Listando todos os orientations.
-
-- OUTPUT
-
-json
-[
-    {
-        "id": 1,
-        "title": "Teste"
-    },
-    {
-        "id": 2,
-        "title": "Teste123"
+    public GitHubWebService(String username) {
+        this.username = username;
     }
-]
+
+    private String baseUrl = "https://api.github.com/users/";
+
+    @Override
+    protected Usuario doInBackground(Void... voids) {
+
+        StringBuilder resposta = new StringBuilder();
 
 
-<hr></hr>
+            try {
+                URL url = new URL(baseUrl + this.username.trim());
+                HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+                connection.setRequestMethod("GET");
+                connection.setRequestProperty("Content-type", "application/json");
+                connection.setRequestProperty("Accept", "application/json");
+                connection.setDoOutput(true);
+                connection.setConnectTimeout(4000);
+                connection.connect();
 
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/paged-search?page=0&size=5&sort=title,ASC
+                Scanner scanner = new Scanner(url.openStream());
+                while (scanner.hasNext()) {
+                    resposta.append(scanner.next());
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
 
-### Busca paginada das sexual orientation de forma ascendente ,começando na  página 0 e listando  5 items por paǵina.
+        return new Gson().fromJson(resposta.toString(), Usuario.class);
+    }
+}
 
-*OBS*: 
+```
 
-  - Parâmetros necessários para ocorrer a paginação: *size,page,sort*
-  
-  
-  - OUTPUT
-  
+### *PATH*:  Projeto-Mario-Mobile/app/src/main/java/br/com/ucsal/pinhobrunodev/tarefamobile/service/GitHubWebService.java
+
  
-json
-{
-"content": [
-        {
-            "id": 1,
-            "title": "Teste"
-        },
-        {
-            "id": 2,
-            "title": "Teste123"
-        }
-    ],
-    "pageable": {
-        "sort": {
-            "sorted": true,
-            "unsorted": false,
-            "empty": false
-        },
-        "pageNumber": 0,
-        "pageSize": 5,
-        "offset": 0,
-        "paged": true,
-        "unpaged": false
-    },
-    "last": true,
-    "totalPages": 1,
-    "totalElements": 2,
-    "first": true,
-    "size": 5,
-    "number": 0,
-    "sort": {
-        "sorted": true,
-        "unsorted": false,
-        "empty": false
-    },
-    "numberOfElements": 2,
-    "empty": false
-
-}
-
-<hr></hr>
-
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/find-by-id/1
-
-### Encontrando uma sexual orientation através do id.
-
-*OBS*: 
-
-  - Para realizar a busca de uma sexual orientation específica é necessário que informe o id do mesmo.
-  
-  - OUTPUT
-  
-  
-json
-{
-    
-        "id": 1,
-        "title": "Teste"
-    
-}
-
-
-<hr></hr>
-
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/find-by-title/teste
-
-### Encontrando um sexual orientation através do seu nome.
-
-*OBS*: 
-
-  - Para realizar a busca de um sexual orientation específico é necessário que informe o nome do mesmo.
-  - Quando realizar a busca, a primeira letra do nome informado já vai está setada como maiúscula.
-  
-   - OUTPUT
-   
-json
-{
-    
-        "id": 1,
-        "title": "Teste"
-    
-}
-
-<hr></hr>
-
 # 📌 Adapter
 
- 
-## *POST*:  https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/save
+## *UsuarioAdapter*: Classe que Extende um BaseAdapter e recebe os seguintes Atributos: u
+- List<Usuario> usuarios-Accept JSON
+- Context context
+- Db db
 
-### Salvando uma sexual orientation.
+## A classe então utiliza o Contexto e a Lista de Usuários criados em seu Construtor e Instancia as seguintes TextViews no Método getView(int position, View view, ViewGroup viewGroup):
+- nome
+- nickname
+- followers
+- following
 
-- INPUT
+## Logo após, o Método instancia um Objeto usuário através da lista usuarios e, por meio dos Getters desse objeto, seta cada uma dessas Views com seus respectivos Atributos Correspondentes, retornando assim a View preenchida.
 
-json
-{
-    "title":"Teste"
-}
+## Source Code:
+```
+package br.com.ucsal.pinhobrunodev.tarefamobile.adapter;
 
-- OUTPUT
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.TextView;
 
-json
-{   
-    "id":1,
-    "title":"Teste"
-}
+import java.util.List;
 
+import br.com.ucsal.pinhobrunodev.tarefamobile.R;
+import br.com.ucsal.pinhobrunodev.tarefamobile.bd.Db;
+import br.com.ucsal.pinhobrunodev.tarefamobile.model.Usuario;
 
-<hr></hr>
-
-## *PUT*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/update/1
-
-### Atualizando uma sexual orientation.
-
-*OBS*: 
-
-  - Para ocorrer a atualização de uma sexual orientation é necessário que informe o id do mesmo. 
-
-- INPUT
-
-json
-{
-    "title":"Teste123"
-}
-
-- OUTPUT
-
-json
-{   
-    "id":1,
-    "title":"Teste123"
-}
-
-<hr></hr>
-
-## *DELETE*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/delete/1
-
-### Deletando uma sexual orientation.
-
- *OBS*: 
-
-  - Para ocorrer remoção de  uma sexual orientation é necessário que informe o id do mesmo. 
-  - Não há retorno.
+public class UsuarioAdapter extends BaseAdapter {
 
 
-<hr></hr>
+    private List<Usuario> usuarios;
+    private Context context;
+    private Db db;
 
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/find-all
-
-### Listando todos os orientations.
-
-- OUTPUT
-
-json
-[
-    {
-        "id": 1,
-        "title": "Teste"
-    },
-    {
-        "id": 2,
-        "title": "Teste123"
+    public UsuarioAdapter(Context context, List<Usuario> usuarios) {
+        this.context = context;
+        this.usuarios = usuarios;
     }
-]
 
+    @Override
+    public int getCount() {
+        return usuarios.size();
+    }
 
-<hr></hr>
+    @Override
+    public Usuario getItem(int position) {
+        return usuarios.get(position);
+    }
 
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/paged-search?page=0&size=5&sort=title,ASC
+    @Override
+    public long getItemId(int position) {
+        return position;
+    }
 
-### Busca paginada das sexual orientation de forma ascendente ,começando na  página 0 e listando  5 items por paǵina.
-
-*OBS*: 
-
-  - Parâmetros necessários para ocorrer a paginação: *size,page,sort*
-  
-  
-  - OUTPUT
-  
- 
-json
-{
-"content": [
-        {
-            "id": 1,
-            "title": "Teste"
-        },
-        {
-            "id": 2,
-            "title": "Teste123"
+    @Override
+    public View getView(int position, View view, ViewGroup viewGroup) {
+        if (view == null) {
+            view = LayoutInflater.from(context).inflate(R.layout.item_lista, viewGroup, false);
         }
-    ],
-    "pageable": {
-        "sort": {
-            "sorted": true,
-            "unsorted": false,
-            "empty": false
-        },
-        "pageNumber": 0,
-        "pageSize": 5,
-        "offset": 0,
-        "paged": true,
-        "unpaged": false
-    },
-    "last": true,
-    "totalPages": 1,
-    "totalElements": 2,
-    "first": true,
-    "size": 5,
-    "number": 0,
-    "sort": {
-        "sorted": true,
-        "unsorted": false,
-        "empty": false
-    },
-    "numberOfElements": 2,
-    "empty": false
+
+        TextView nome = view.findViewById(R.id.nome);
+        TextView nickname = view.findViewById(R.id.nickname);
+        TextView followers = view.findViewById(R.id.followers);
+        TextView following = view.findViewById(R.id.following);
+
+
+        Usuario usuario = usuarios.get(position);
+
+        nome.setText("Nome: "+usuario.getName());
+        nickname.setText("Nickname: "+usuario.getLogin());
+        followers.setText("Followers: "+usuario.getFollowers());
+        following.setText("Following: "+usuario.getFollowing());
+
+
+        return view;
+    }
+
+
 
 }
 
-<hr></hr>
+```
 
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/find-by-id/1
+### *PATH*:  Projeto-Mario-Mobile/app/src/main/java/br/com/ucsal/pinhobrunodev/tarefamobile/adapter/UsuarioAdapter.java
 
-### Encontrando uma sexual orientation através do id.
-
-*OBS*: 
-
-  - Para realizar a busca de uma sexual orientation específica é necessário que informe o id do mesmo.
-  
-  - OUTPUT
-  
-  
-json
-{
-    
-        "id": 1,
-        "title": "Teste"
-    
-}
-
-
-<hr></hr>
-
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/find-by-title/teste
-
-### Encontrando um sexual orientation através do seu nome.
-
-*OBS*: 
-
-  - Para realizar a busca de um sexual orientation específico é necessário que informe o nome do mesmo.
-  - Quando realizar a busca, a primeira letra do nome informado já vai está setada como maiúscula.
-  
-   - OUTPUT
-   
-json
-{
-    
-        "id": 1,
-        "title": "Teste"
-    
-}
-
-<hr></hr>
 
 # 📌 Activities
 
- 
-## *POST*:  https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/save
+## *MainActivity*: Classe de MainActivity que representa a Tela Inicial, recebendo assim o nome do Usuário a ser buscado por meio da inserção por parte do usuário em um input. Possui também um button, onde o evento .setOnClickListener() Chama uma função que transformará a View username em string e passará como parâmetro para a execução do Método execute() da Classe GithubWebService para o retorno de um Objeto Usuário, para logo após realizar a Persistência desse Objeto no Banco de Dados Room (Db db) e então seta uma Intent para encaminhar à Segunda Página (MainActivity2) e então inicia essa Intent através da chamada startActivity(). Caso haja uma InterruptedException ou uma ExecutionException, ele retorna a StackTrace estourada da Excessão.
 
-### Salvando uma sexual orientation.
+## Source Code:
+```package br.com.ucsal.pinhobrunodev.tarefamobile.activities;
 
-- INPUT
+import androidx.appcompat.app.AppCompatActivity;
 
-json
-{
-    "title":"Teste"
-}
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
 
-- OUTPUT
+import java.util.concurrent.ExecutionException;
 
-json
-{   
-    "id":1,
-    "title":"Teste"
-}
+import br.com.ucsal.pinhobrunodev.tarefamobile.R;
+import br.com.ucsal.pinhobrunodev.tarefamobile.bd.Db;
+import br.com.ucsal.pinhobrunodev.tarefamobile.model.Usuario;
+import br.com.ucsal.pinhobrunodev.tarefamobile.repositories.UsuarioRepository;
+import br.com.ucsal.pinhobrunodev.tarefamobile.service.GitHubWebService;
 
+public class MainActivity extends AppCompatActivity {
 
-<hr></hr>
+    private EditText username;
+    private Button button;
+    private Db db;
 
-## *PUT*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/update/1
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        db = Db.getInstance(this);
+        username = findViewById(R.id.username);
+        button   =  findViewById(R.id.button);
 
-### Atualizando uma sexual orientation.
+        button.setOnClickListener(view -> {
+            String usernameInput = username.getText().toString();
+            try {
+                Usuario usuario = new GitHubWebService(usernameInput).execute().get();
+                db.usuarioRepository().insert(usuario);
+                Intent intent = new Intent(MainActivity.this, MainActivity2.class);
+                startActivity(intent);
+            } catch (InterruptedException | ExecutionException e) {
+                e.printStackTrace();
+            }
+        });
 
-*OBS*: 
-
-  - Para ocorrer a atualização de uma sexual orientation é necessário que informe o id do mesmo. 
-
-- INPUT
-
-json
-{
-    "title":"Teste123"
-}
-
-- OUTPUT
-
-json
-{   
-    "id":1,
-    "title":"Teste123"
-}
-
-<hr></hr>
-
-## *DELETE*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/delete/1
-
-### Deletando uma sexual orientation.
-
- *OBS*: 
-
-  - Para ocorrer remoção de  uma sexual orientation é necessário que informe o id do mesmo. 
-  - Não há retorno.
-
-
-<hr></hr>
-
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/find-all
-
-### Listando todos os orientations.
-
-- OUTPUT
-
-json
-[
-    {
-        "id": 1,
-        "title": "Teste"
-    },
-    {
-        "id": 2,
-        "title": "Teste123"
     }
-]
+}
+```
 
 
-<hr></hr>
+### *PATH*:  Projeto-Mario-Mobile/app/src/main/java/br/com/ucsal/pinhobrunodev/tarefamobile/activities/MainActivity.java
 
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/paged-search?page=0&size=5&sort=title,ASC
+## *MainActivity2*: Classe de MainActivity que representa a Tela Secundária, onde haverá o Display do findAllUsers do Room. Ao ser carregada, ela chama o método void configureAdapter(), que instanciará um novo Objeto UsuarioAdapter utilizando a MainActivity2 e um findAll do usuarioRepository (acessado pelo Objeto db) como Parâmetros. Por fim, ele seta o Adapter da listView passan esse Objeto usuarioAdapter como parâmetro. Dessa forma, a MainActivity2 dá display de todos os Usuários existentes no Banco de Dados Room.
 
-### Busca paginada das sexual orientation de forma ascendente ,começando na  página 0 e listando  5 items por paǵina.
+## Source Code:
+```
+package br.com.ucsal.pinhobrunodev.tarefamobile.activities;
 
-*OBS*: 
+import androidx.appcompat.app.AppCompatActivity;
 
-  - Parâmetros necessários para ocorrer a paginação: *size,page,sort*
-  
-  
-  - OUTPUT
-  
- 
-json
-{
-"content": [
-        {
-            "id": 1,
-            "title": "Teste"
-        },
-        {
-            "id": 2,
-            "title": "Teste123"
-        }
-    ],
-    "pageable": {
-        "sort": {
-            "sorted": true,
-            "unsorted": false,
-            "empty": false
-        },
-        "pageNumber": 0,
-        "pageSize": 5,
-        "offset": 0,
-        "paged": true,
-        "unpaged": false
-    },
-    "last": true,
-    "totalPages": 1,
-    "totalElements": 2,
-    "first": true,
-    "size": 5,
-    "number": 0,
-    "sort": {
-        "sorted": true,
-        "unsorted": false,
-        "empty": false
-    },
-    "numberOfElements": 2,
-    "empty": false
+import android.os.Bundle;
+import android.widget.ListView;
+
+import br.com.ucsal.pinhobrunodev.tarefamobile.R;
+import br.com.ucsal.pinhobrunodev.tarefamobile.adapter.UsuarioAdapter;
+import br.com.ucsal.pinhobrunodev.tarefamobile.bd.Db;
+import br.com.ucsal.pinhobrunodev.tarefamobile.repositories.UsuarioRepository;
+
+public class MainActivity2 extends AppCompatActivity {
+
+    private ListView listView;
+    private UsuarioAdapter usuarioAdapter;
+    private Db db;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main2);
+        db = Db.getInstance(this);
+        listView = findViewById(R.id.listview);
+        configureAdapter();
+    }
+
+    private void configureAdapter() {
+        usuarioAdapter = new UsuarioAdapter(this, db.usuarioRepository().findAll());
+        listView.setAdapter(usuarioAdapter);
+    }
 
 }
+```
+### *PATH*:  Projeto-Mario-Mobile/app/src/main/java/br/com/ucsal/pinhobrunodev/tarefamobile/activities/MainActivity2.java
 
-<hr></hr>
-
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/find-by-id/1
-
-### Encontrando uma sexual orientation através do id.
-
-*OBS*: 
-
-  - Para realizar a busca de uma sexual orientation específica é necessário que informe o id do mesmo.
-  
-  - OUTPUT
-  
-  
-json
-{
-    
-        "id": 1,
-        "title": "Teste"
-    
-}
-
-
-<hr></hr>
-
-## *GET*: https://is-it-safe-api-homolog.herokuapp.com/is-it-safe/orientation/find-by-title/teste
-
-### Encontrando um sexual orientation através do seu nome.
-
-*OBS*: 
-
-  - Para realizar a busca de um sexual orientation específico é necessário que informe o nome do mesmo.
-  - Quando realizar a busca, a primeira letra do nome informado já vai está setada como maiúscula.
-  
-   - OUTPUT
-   
-json
-{
-    
-        "id": 1,
-        "title": "Teste"
-    
-}
-
-<hr></hr>
