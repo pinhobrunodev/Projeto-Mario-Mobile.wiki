@@ -331,6 +331,10 @@ public class UsuarioAdapter extends BaseAdapter {
 
 ## *MainActivity*: Classe de MainActivity que representa a Tela Inicial, recebendo assim o nome do Usuário a ser buscado por meio da inserção por parte do usuário em um input. Possui também um button, onde o evento .setOnClickListener() Chama uma função que transformará a View username em string e passará como parâmetro para a execução do Método execute() da Classe GithubWebService para o retorno de um Objeto Usuário, para logo após realizar a Persistência desse Objeto no Banco de Dados Room (Db db) e então seta uma Intent para encaminhar à Segunda Página (MainActivity2) e então inicia essa Intent através da chamada startActivity(). Caso haja uma InterruptedException ou uma ExecutionException, ele retorna a StackTrace estourada da Excessão.
 
+### Obs :
+<code>Caso o usuário informe um "username" que não exista na base de dados do GitHub irá disparar uma mensagem informando que o usuário não existe, além disso, 
+se não for informado nenhum valor e o usuário tentar submeter dessa forma , uma mensagem de erro escrito "O Texto está vazio" irá aparecer.</code>
+
 ## Source Code:
 ```package br.com.ucsal.pinhobrunodev.tarefamobile.activities;
 
